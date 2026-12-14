@@ -1,6 +1,6 @@
 # HAR Clustering
 
-Unsupervised clustering (k-means and hierarchical) of the UCI HAR dataset. The activity labels are only used to evaluate the clusters.
+Unsupervised clustering of UCI HAR dataset using k-means and hierarchical clustering algorithms. Activity labels are used only to assess clustering performance.
 
 ## Setup
 
@@ -8,19 +8,19 @@ Unsupervised clustering (k-means and hierarchical) of the UCI HAR dataset. The a
 pip install -r requirements.txt
 ```
 
-Extract the dataset so that its files are in `data/UCI HAR Dataset/`.
+Extract files from the dataset to `data/UCI HAR Dataset/`.
 
 ## Commands
 
-Run all of the commands from this folder, because the figures are saved to `figures/`.
+All commands are to be run from this folder. Figures are saved to `figures/`.
 
 | Command | Action |
 |---|---|
-| `python dataLoadingPreprocessing.py` | Loads the dataset, standardizes it, runs PCA and UMAP, and prints the dataset size and PCA variance |
-| `python visualizeData.py` | Plots the dataset in 2D with PCA and with UMAP, colored by activity |
-| `python pickHyperparameter.py` | Prints and plots the silhouette scores of k-means and hierarchical clustering for k = 2 to 10 |
-| `python evaluation.py` | Runs k-means and hierarchical clustering, prints the adjusted Rand index (ARI), normalized mutual information (NMI) and run times, and plots the scores |
-| `python failureAnalysis.py` | Prints the share of each activity grouped correctly (hierarchical, k = 6) and the most common mistakes on the UMAP data |
+| `python dataLoadingPreprocessing.py` | Load dataset, standardize, apply PCA and UMAP, print size of dataset and variance explained by PCA |
+| `python visualizeData.py` | Create 2D plot of the dataset using PCA and UMAP; color the points using activity label |
+| `python pickHyperparameter.py` | Calculate and plot Silhouette scores of k-means and hierarchical clustering for k in [2,10] |
+| `python evaluation.py` | Run clustering with k-means and hierarchical clustering, print ARI, NMI, and run time; also plot scores |
+| `python failureAnalysis.py` | Output classification success rate of activities (using hierarchical clustering with k=6) as well as the most common errors, on UMAP space |
 
 The other scripts import `dataLoadingPreprocessing.py`, so each run loads the data and runs PCA and UMAP again.
 
